@@ -190,7 +190,15 @@ class MainActivity : AppCompatActivity() {
 
         Thread {
             try {
-                if (platform == "Google Drive") {
+                if (platform == "Frame.io") {
+                    runOnUiThread {
+                        downloadBtn.isEnabled = true
+                        progressBar.progress = 0
+                        statusText.text = "Opening Frame.io — tap its Download button to save to NikhilMedia!"
+                        startActivity(Intent(this, BrowserDownloadActivity::class.java).putExtra("url", url))
+                    }
+                    return@Thread
+                } else if (platform == "Google Drive") {
                     val fileId = extractDriveId(url)
                         ?: throw IllegalArgumentException("Use a single Drive file link (Anyone with link).")
                     downloadDirectHttp("https://drive.usercontent.google.com/download?id=$fileId&export=download&confirm=t", "gdrive_$fileId.mp4")

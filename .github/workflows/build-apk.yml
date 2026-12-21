@@ -41,14 +41,13 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Nikhil MediaGrab v1.0.0
+          tag_name: v1.1.0
+          name: Nikhil MediaGrab v1.1.0
           body: |
-            Installable Android APK built for editors & creators:
+            v1.1.0 Update:
+            - Fixed Frame.io V4 (next.frame.io) downloads via built-in Grab Browser (tap Download button -> saves directly to Downloads/NikhilMedia!)
             - YouTube (up to 1080p/4K MP4 or MP3)
             - Instagram Reels/Posts (+ optional cookies.txt import for Stories/Highlights)
             - Google Drive (public/anyone-with-link raw footage)
-            - Public Frame.io / direct links
             - Share-to-app support from any Android app
-            Saves directly to Downloads/NikhilMedia.
           files: NikhilMediaGrab.apk
